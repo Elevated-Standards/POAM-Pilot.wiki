@@ -24,11 +24,7 @@
 
    Example models:
 
-   ```
-   python
-   
-   
-   Copy code
+   ```python
    poam_assets = db.Table(
        'poam_assets',
        db.Column('poam_id', db.Integer, db.ForeignKey('poam.id'), primary_key=True),
@@ -54,11 +50,7 @@
 
    Example code for linking an asset:
 
-   ```
-   python
-   
-   
-   Copy code
+   ```python
    def link_asset_to_poam(poam_id, asset_data):
        poam_item = POAM.query.get(poam_id)
        if not poam_item:
@@ -81,11 +73,7 @@
 
    - Retrieve all assets linked to a specific POA&M item:
 
-   ```
-   python
-   
-   
-   Copy code
+   ```python
    def get_assets_for_poam(poam_id):
        poam_item = POAM.query.get(poam_id)
        return poam_item.assets if poam_item else []
@@ -103,11 +91,7 @@
 
    Example `poam_assets` entry:
 
-   ```
-   diff
-   
-   
-   Copy code
+   ```diff
    poam_id | asset_id
    --------|---------
       1    |    10
