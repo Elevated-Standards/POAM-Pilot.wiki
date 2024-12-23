@@ -16,7 +16,7 @@ The **Plan of Action and Milestones (POA&M)** lifecycle outlines the end-to-end 
 
 ------
 
-1. Prioritization
+2. Prioritization
    - The issue is assessed and categorized based on:
      - **Severity** (e.g., High, Medium, Low).
      - **Risk impact** (e.g., business impact, likelihood of exploitation).
@@ -25,7 +25,7 @@ The **Plan of Action and Milestones (POA&M)** lifecycle outlines the end-to-end 
 
 ------
 
-1. Planning
+3. Planning
 
    - A remediation plan is created, which includes:
 
@@ -43,7 +43,7 @@ The **Plan of Action and Milestones (POA&M)** lifecycle outlines the end-to-end 
 
 ------
 
-1. Execution
+4. Execution
 
    - Remediation steps are carried out as planned:
 
@@ -62,7 +62,7 @@ The **Plan of Action and Milestones (POA&M)** lifecycle outlines the end-to-end 
 
 ------
 
-1. Verification
+5. Verification
    - After remediation is complete:
      - Follow-up scans or assessments are conducted to ensure the issue is resolved.
      - Verification details are recorded, including:
@@ -75,7 +75,7 @@ The **Plan of Action and Milestones (POA&M)** lifecycle outlines the end-to-end 
 
 ------
 
-1. Closure
+6. Closure
    - Once remediation is verified:
      - The item is marked as **"Resolved"**.
      - Final documentation is added, including:
@@ -85,7 +85,7 @@ The **Plan of Action and Milestones (POA&M)** lifecycle outlines the end-to-end 
 
 ------
 
-1. Monitoring and Reporting
+7. Monitoring and Reporting
    - Export and Reporting:
      - Active and resolved items are exported to an Excel-based FedRAMP template.
      - Separate sheets track **Open POA&M Items** and **Closed POA&M Items**.
