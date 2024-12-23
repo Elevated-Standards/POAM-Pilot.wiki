@@ -20,7 +20,7 @@ Updating **Open POA&M items** involves modifying their attributes to reflect cha
 
    - Example:
 
-     ```
+   ```python
      class POAM(db.Model):
          id = db.Column(db.Integer, primary_key=True)
          controls = db.Column(db.String(255), nullable=True)
@@ -51,7 +51,7 @@ Updating **Open POA&M items** involves modifying their attributes to reflect cha
 
 When a POA&M item progresses (e.g., from "Active" to "In Progress"):
 
-```
+   ```python
 def update_poam_status(poam_id, new_status, status_date=None):
     """
     Update the status of a POA&M item.
@@ -70,7 +70,7 @@ def update_poam_status(poam_id, new_status, status_date=None):
 
 To update or add new planned milestones:
 
-```
+   ```python
 def update_planned_milestones(poam_id, new_milestones):
     """
     Update the planned milestones for a POA&M item.
@@ -88,7 +88,7 @@ def update_planned_milestones(poam_id, new_milestones):
 
 To log changes or updates to milestones:
 
-```
+   ```python
 def update_milestone_changes(poam_id, milestone_update):
     """
     Append changes to the milestones for a POA&M item.
@@ -110,7 +110,7 @@ def update_milestone_changes(poam_id, milestone_update):
 
 To update fields like `point_of_contact`, `resources_required`, or `completion_date`:
 
-```
+   ```python
 def update_poam_details(poam_id, details):
     """
     Update other details of a POA&M item.
@@ -136,7 +136,7 @@ def update_poam_details(poam_id, details):
 
 #### 1. Update Status
 
-```
+   ```python
 @app.route('/poam/<int:poam_id>/update-status', methods=['POST'])
 def update_status(poam_id):
     """
@@ -154,7 +154,7 @@ def update_status(poam_id):
 
 #### 2. Update Milestones
 
-```
+   ```python
 @app.route('/poam/<int:poam_id>/update-milestones', methods=['POST'])
 def update_milestones(poam_id):
     """
@@ -175,7 +175,7 @@ def update_milestones(poam_id):
 
 #### 3. Update Other Fields
 
-```
+   ```python
 @app.route('/poam/<int:poam_id>/update-details', methods=['POST'])
 def update_details(poam_id):
     """
