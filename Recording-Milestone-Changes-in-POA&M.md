@@ -12,7 +12,7 @@
 
    Example database model:
 
-   ```
+ ```python
    class POAM(db.Model):
        id = db.Column(db.Integer, primary_key=True)
        weakness_name = db.Column(db.String(255), nullable=False)
@@ -25,7 +25,7 @@
 
    - Each entry in the 
 
-     ```
+ ```python
      milestone_changes
      ```
 
@@ -69,7 +69,7 @@
 
 #### Append a Milestone Change
 
-```
+ ```python
 from datetime import datetime
 
 def update_milestone_changes(poam_id, milestone_update):
@@ -98,7 +98,7 @@ def update_milestone_changes(poam_id, milestone_update):
 
 #### API Endpoint for Milestone Changes
 
-```
+ ```python
 from flask import request, jsonify
 
 @app.route('/poam/<int:poam_id>/log-milestone-change', methods=['POST'])
@@ -142,9 +142,7 @@ def log_milestone_change(poam_id):
 
   - **Input**: "Milestone 1 delayed due to testing issues."
 
-  - Result
-
-    : The following entry is appended to 
+  - Result: The following entry is appended to 
 
     ```
     milestone_changes
@@ -153,10 +151,6 @@ def log_milestone_change(poam_id):
     :
 
     ```
-    css
-    
-    
-    Copy code
     2024-12-01 - Milestone 1 delayed due to testing issues.
     ```
 
@@ -164,15 +158,9 @@ def log_milestone_change(poam_id):
 
   - **Input**: "Milestone 2 completed successfully."
 
-  - Result
-
-    : Another entry is appended:
+  - Result: Another entry is appended:
 
     ```
-    yaml
-    
-    
-    Copy code
     2024-12-05 - Milestone 2 completed successfully.
     ```
 
