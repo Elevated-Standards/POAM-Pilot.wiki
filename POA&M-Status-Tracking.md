@@ -26,7 +26,7 @@
 
    - Example:
 
-     ```
+ ```python
      class POAM(db.Model):
          id = db.Column(db.Integer, primary_key=True)
          weakness_name = db.Column(db.String(255), nullable=False)
@@ -44,7 +44,7 @@
 
    - Example code to update status:
 
-     ```
+ ```python
      def update_poam_status(poam_id, new_status, status_date=None):
          poam_item = POAM.query.get(poam_id)
          if poam_item:
@@ -66,7 +66,7 @@
 
    - Example update logic:
 
-     ```
+ ```python
      def update_poam_milestone(poam_id, milestone_update):
          poam_item = POAM.query.get(poam_id)
          if poam_item:
@@ -123,7 +123,7 @@
 
 #### Querying Items by Status
 
-```
+ ```python
 @app.route('/poam-items/<status>', methods=['GET'])
 def get_poam_items_by_status(status):
     """
@@ -135,7 +135,7 @@ def get_poam_items_by_status(status):
 
 #### Updating Status and Milestones
 
-```
+ ```python
 @app.route('/poam/<int:poam_id>/update-status', methods=['POST'])
 def update_status(poam_id):
     """
@@ -152,7 +152,7 @@ def update_status(poam_id):
 
 #### Example: Update Milestones
 
-```
+ ```python
 @app.route('/poam/<int:poam_id>/update-milestones', methods=['POST'])
 def update_milestones(poam_id):
     """
