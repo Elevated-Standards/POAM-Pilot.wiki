@@ -47,7 +47,7 @@ When a POA&M item is marked as resolved, the app performs the following steps:
 
 ##### Marking an Item as Resolved
 
-```
+ ```python
 def resolve_poam_item(poam_id):
     """
     Mark a POA&M item as resolved and update its status and completion date.
@@ -65,7 +65,7 @@ def resolve_poam_item(poam_id):
 
 ##### Adding Verification Notes
 
-```
+ ```python
 def add_verification_details(poam_id, verification_notes):
     """
     Add verification details for a resolved POA&M item.
@@ -87,7 +87,7 @@ def add_verification_details(poam_id, verification_notes):
 
 #### 3. API Endpoint for Verification
 
-```
+ ```python
 @app.route('/poam/<int:poam_id>/verify', methods=['POST'])
 def verify_poam(poam_id):
     """
