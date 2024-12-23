@@ -8,14 +8,14 @@ Assets can be queried based on their association with POA&M items or independent
 
 1. **Query All Assets**: Fetch all assets in the database:
 
-   ```
+ ```python
    def get_all_assets():
        return Asset.query.all()
    ```
 
 2. **Query Assets Linked to a Specific POA&M Item**: Fetch assets associated with a specific POA&M item using its `id`:
 
-   ```
+ ```python
    def get_assets_for_poam(poam_id):
        poam_item = POAM.query.get(poam_id)
        return poam_item.assets if poam_item else []
@@ -23,7 +23,7 @@ Assets can be queried based on their association with POA&M items or independent
 
    **Example Usage:**
 
-   ```
+ ```python
    poam_id = 1
    linked_assets = get_assets_for_poam(poam_id)
    for asset in linked_assets:
@@ -32,7 +32,7 @@ Assets can be queried based on their association with POA&M items or independent
 
 3. **Query a Specific Asset by Name or ID**: Fetch an asset using its unique name or ID:
 
-   ```
+ ```python
    def get_asset_by_name(name):
        return Asset.query.filter_by(name=name).first()
    
@@ -42,7 +42,7 @@ Assets can be queried based on their association with POA&M items or independent
 
 4. **Query POA&M Items Linked to an Asset**: Fetch all POA&M items linked to a specific asset:
 
-   ```
+ ```python
    def get_poams_for_asset(asset_id):
        asset = Asset.query.get(asset_id)
        return asset.poam_items if asset else []
@@ -56,7 +56,7 @@ Assets can be updated to reflect changes in their properties or associations. He
 
 1. **Create a New Asset**: Add a new asset to the database:
 
-   ```
+ ```python
    def create_asset(name, description=None, owner=None, asset_type=None):
        new_asset = Asset(
            name=name,
@@ -71,7 +71,7 @@ Assets can be updated to reflect changes in their properties or associations. He
 
 2. **Update Asset Details**: Modify the properties of an existing asset:
 
-   ```
+ ```python
    def update_asset(asset_id, name=None, description=None, owner=None, asset_type=None):
        asset = Asset.query.get(asset_id)
        if not asset:
@@ -92,7 +92,7 @@ Assets can be updated to reflect changes in their properties or associations. He
 
 3. **Link an Asset to a POA&M Item**: Associate an asset with a POA&M item:
 
-   ```
+ ```python
    def link_asset_to_poam(poam_id, asset_data):
        poam_item = POAM.query.get(poam_id)
        if not poam_item:
@@ -113,7 +113,7 @@ Assets can be updated to reflect changes in their properties or associations. He
 
 4. **Unlink an Asset from a POA&M Item**: Remove the association between an asset and a POA&M item:
 
-   ```
+ ```python
    def unlink_asset_from_poam(poam_id, asset_id):
        poam_item = POAM.query.get(poam_id)
        if not poam_item:
@@ -129,7 +129,7 @@ Assets can be updated to reflect changes in their properties or associations. He
 
 5. **Delete an Asset**: Remove an asset entirely from the database:
 
-   ```
+ ```python
    def delete_asset(asset_id):
        asset = Asset.query.get(asset_id)
        if asset:
@@ -145,7 +145,7 @@ Assets can be updated to reflect changes in their properties or associations. He
 
 #### Querying Assets:
 
-```
+ ```python
 # Get all assets
 all_assets = get_all_assets()
 for asset in all_assets:
@@ -158,7 +158,7 @@ print(f"Assets linked to POA&M 1: {[asset.name for asset in assets_for_poam]}")
 
 #### Updating Assets:
 
-```
+ ```python
 # Create a new asset
 new_asset = create_asset(
     name="Database Server A",
@@ -185,15 +185,3 @@ delete_success = delete_asset(new_asset.id)
 print(f"Deleted Asset: {delete_success}")
 ```
 
-------
-
-### Summary
-
-- **Querying**: Retrieve assets, linked POA&M items, or related data.
-- **Updating**: Modify asset details, create new assets, and manage their associations with POA&M items.
-- Key Methods
-  - `create_asset()`
-  - `update_asset()`
-  - `link_asset_to_poam()`
-  - `unlink_asset_from_poam()`
-  - `delete_asset()`
