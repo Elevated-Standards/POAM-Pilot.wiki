@@ -35,7 +35,7 @@
 
 #### 1. Updating Status to Resolved
 
-```
+ ```python
 def resolve_poam_item(poam_id):
     """
     Mark a POA&M item as resolved.
@@ -53,7 +53,7 @@ def resolve_poam_item(poam_id):
 
 #### 2. Recording Verification Details
 
-```
+ ```python
 def add_verification_details(poam_id, verification_notes):
     """
     Add verification details for a resolved POA&M item.
@@ -73,7 +73,7 @@ def add_verification_details(poam_id, verification_notes):
 
 #### 3. API Endpoint for Resolving Items
 
-```
+ ```python
 @app.route('/poam/<int:poam_id>/resolve', methods=['POST'])
 def resolve_poam(poam_id):
     """
