@@ -46,9 +46,7 @@ The **exported Excel functionality** in the POA&M Management App is designed to 
 
    - Example mappings for 
 
-     Open POA&M Items
-
-     :
+     Open POA&M Items:
 
      - `Column A (POAM ID)` -> `POAM.id`
      - `Column B (Controls)` -> `POAM.controls`
@@ -66,7 +64,7 @@ The **exported Excel functionality** in the POA&M Management App is designed to 
 
 #### Database Models:
 
-```
+   ```python
 class POAM(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     controls = db.Column(db.String(255))
@@ -90,7 +88,7 @@ class POAM(db.Model):
 
 #### Export Logic:
 
-```
+   ```python
 from openpyxl import load_workbook
 from datetime import datetime
 from flask import send_file
@@ -185,7 +183,3 @@ After exporting, the user downloads an Excel file with the following structure:
 | POAM ID | Controls | Weakness Name   | Weakness Description | Detector Source | ...  |
 | ------- | -------- | --------------- | -------------------- | --------------- | ---- |
 | 4       | AC-3     | Weak Encryption | Outdated TLS Version | Tenable         | ...  |
-
-------
-
-This export functionality simplifies the reporting process for compliance and auditing, ensuring accurate and consistent data presentation.
