@@ -15,7 +15,7 @@
 
    - Example model:
 
-     ```
+   ```python
      class ConfigurationFinding(db.Model):
          id = db.Column(db.Integer, primary_key=True)
          poam_id = db.Column(db.String(50), nullable=False)  # Link to POA&M
@@ -67,7 +67,7 @@
 
 Fetch the configuration findings from the database:
 
-```
+   ```python
 def get_configuration_findings():
     """
     Fetch all configuration findings from the database.
@@ -79,7 +79,7 @@ def get_configuration_findings():
 
 Populate the **Configuration Findings** tab in the template:
 
-```
+   ```python
 from openpyxl import load_workbook
 from datetime import datetime
 
@@ -127,6 +127,3 @@ def export_configuration_findings():
 | ------- | -------- | -------------------- | ----------------------------- | --------------- | ----------------- | ------------------- | ---------------- | ------------------ | ---- |
 | 1001    | AC-3     | Weak Password Policy | Password complexity too weak  | Tenable         | Plugin-12345      | server1.example.com | John Doe         | Additional Funding | ...  |
 | 1002    | SC-12    | Misconfigured TLS    | TLS 1.0 enabled on web server | AWS Inspector   | Plugin-67890      | server2.example.com | Jane Smith       | N/A                | ...  |
-
-------
-
