@@ -28,11 +28,7 @@
 
 The `POAM` database model includes fields to track planned milestones and milestone changes:
 
-```
-python
-
-
-Copy code
+   ```python
 class POAM(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     weakness_name = db.Column(db.String(255), nullable=False)
@@ -54,11 +50,7 @@ The web interface includes:
 
 ##### Add or Update Planned Milestones
 
-```
-python
-
-
-Copy code
+   ```python
 def update_planned_milestones(poam_id, new_milestones):
     """
     Update the planned milestones for a POA&M item.
@@ -75,11 +67,7 @@ def update_planned_milestones(poam_id, new_milestones):
 
 ##### Log Milestone Changes
 
-```
-python
-
-
-Copy code
+   ```python
 def update_milestone_changes(poam_id, milestone_update):
     """
     Append changes to the milestones for a POA&M item.
@@ -104,11 +92,7 @@ def update_milestone_changes(poam_id, milestone_update):
 
 #### Add or Update Planned Milestones
 
-```
-python
-
-
-Copy code
+   ```python
 @app.route('/poam/<int:poam_id>/update-planned-milestones', methods=['POST'])
 def update_planned_milestones_endpoint(poam_id):
     """
@@ -125,11 +109,7 @@ def update_planned_milestones_endpoint(poam_id):
 
 #### Log Milestone Changes
 
-```
-python
-
-
-Copy code
+   ```python
 @app.route('/poam/<int:poam_id>/log-milestone-change', methods=['POST'])
 def log_milestone_change(poam_id):
     """
@@ -152,15 +132,9 @@ def log_milestone_change(poam_id):
 
    - **Initial Entry**: When a POA&M item is created, planned milestones are added to the `planned_milestones` field.
 
-   - Example
+   - Example:
 
-     :
-
-     ```
-     markdown
-     
-     
-     Copy code
+     ```diff
      1. Apply security patch to affected systems.
      2. Conduct vulnerability scan to confirm remediation.
      3. Update documentation and submit for review.
@@ -172,11 +146,7 @@ def log_milestone_change(poam_id):
 
    - Example Update:
 
-     ```
-     yaml
-     
-     
-     Copy code
+     ```diff
      2024-12-01 - Updated milestone 1: Patch delayed due to testing issues.
      2024-12-05 - Milestone 2 completed successfully.
      ```
@@ -191,11 +161,7 @@ def log_milestone_change(poam_id):
 
 #### Update Planned Milestones
 
-```
-json
-
-
-Copy code
+```json
 {
     "planned_milestones": "1. Patch server\n2. Re-test vulnerabilities\n3. Submit remediation report"
 }
@@ -203,11 +169,7 @@ Copy code
 
 #### Log Milestone Changes
 
-```
-json
-
-
-Copy code
+```json
 {
     "milestone_update": "Milestone 2 updated: Re-test scheduled for 2024-12-10."
 }
