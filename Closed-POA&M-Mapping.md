@@ -15,7 +15,7 @@
 
    - Example model:
 
-     ```
+   ```python
      class POAM(db.Model):
          id = db.Column(db.Integer, primary_key=True)
          controls = db.Column(db.String(255), nullable=True)
@@ -80,7 +80,7 @@
 
 Fetch the resolved (closed) POA&M items from the database:
 
-```
+   ```python
 def get_closed_poams():
     """
     Fetch all closed (resolved) POA&M items from the database.
@@ -92,7 +92,7 @@ def get_closed_poams():
 
 Populate the **Closed POA&M Items** tab in the template:
 
-```
+   ```python
 from openpyxl import load_workbook
 from datetime import datetime
 
@@ -159,6 +159,3 @@ def export_closed_poams():
 | 2001    | AC-3     | SQL Injection     | SQL vulnerability in DB   | AWS Inspector   | Plugin-12345      | db1.example.com  | John Doe         | Additional Funding | ...  |
 | 2002    | SC-12    | Misconfigured TLS | TLS 1.0 enabled on server | Tenable         | Plugin-67890      | web1.example.com | Jane Smith       | N/A                | ...  |
 
-------
-
-### 
